@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
+
+<head>
+    <link rel = "stylesheet" th:href="style.css" >
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<h1>Users List</h1>
+    <div style="float: left; width: 50%">
+        <table>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Last name</th>
+                <th>Age</th>
+            </tr>
+            <tr th:each="User : ${User}">
+                <td th:text="${User.id}"></td>
+                <td th:text="${User.name}"></td>
+                <td th:text="${User.lastName}"></td>
+                <td th:text="${User.Age}"></td>
+                <td>
+                    <a th:href="@{'/updateForm/' + ${User.id}}">Edit</a>
+                    <a th:href="@{'/delete/'+ ${User.id}}" >
+                        <span>Delete</span>
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div style="float: right; width: 50%">
+    <h2>Add new user</h2>
+
+            <form th:method="GET" th:action="@{/save}" >
+                <br>
+                Name : <input type="text" id="name" name ="name"/>
+                <br>
+                LastName : <input type="text" id ="lastName" name="lastName" />
+                <br>
+                Age : <input type="text" id="age" name="age"/>
+                <br>
+                    <input type="submit"  value="save">
+            </form>
+    </div>
+</body>
+</html>

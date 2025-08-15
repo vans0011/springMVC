@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
+<!--<link rel = "stylesheet" href="style.css" >-->
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<h1>Update User</h1>
+  <form th:action="@{/update}" th:object="${user}">
+    <table>
+      <tr>
+        <td>
+          <label >Id :</label><input type="hidden" name="id" th:value="${user.id}" /><label th:text="${user.id}">Id :</label>
+        </td>
+        <td>
+          <label>Name :</label><input type="text" name="name" th:value="${user.name}"/>
+        </td>
+        <tb>
+          <label>Last name :</label><input type="text" name="lastName" th:value="${user.lastName}"/>
+        </tb>
+        <tb>
+          <label>Age:</label><input type="text" name="age" th:value="${user.age}"/>
+        </tb>
+      </tr>
+    <input type="submit" value="UpdateUser" />
+    </table>
+
+  </form>
+</body>
+</html>
